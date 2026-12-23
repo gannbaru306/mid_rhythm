@@ -208,6 +208,40 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-s
 #edRow{gap:4px}
 #edRow #edBarPrev,#edRow #edBarNext,#edPvRow #pvBP,#edPvRow #pvBN,#edPvRow #pvRew{min-width:34px;padding:0 6px;font-size:17px}
 #edInsp button,#edRow button,#edPvRow button{padding:0 8px}
+
+/* UI trial: visibility/usability */
+.opthead{grid-column:1/-1;font-size:13px;font-weight:800;color:var(--tap-l);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:6px}
+label.chk input,.trk input{width:26px;height:26px;flex:none}
+label.chk{min-height:44px}
+select{min-height:44px}
+input[type=range]{height:36px}
+input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
+input[type=range]::-moz-range-thumb{width:26px;height:26px}
+#calBtn{min-height:44px;padding:10px 16px;font-size:15px;align-self:end}
+details summary{min-height:44px;display:flex;align-items:center;font-size:15px}
+#pvStat{font-size:14px!important;line-height:1.7}
+.keycfg button{min-height:44px;min-width:64px;font-size:14px}
+#edBar button{width:44px;height:44px}
+#edBar #edSave{width:auto;padding:0 14px}
+#edTitle{font-size:13px}
+#edTools button{min-width:60px;height:52px;font-size:12px;white-space:nowrap}
+#editor.land #edTools{width:76px;scrollbar-width:thin}
+#editor.land #edTools button{width:100%}
+#edTools{scrollbar-width:thin}
+#edMoreMenu button{min-height:44px;font-size:15px}
+#edMoreMenu button.danger{color:#ff9a8a;border-color:#8a3a2e;background:rgba(196,69,39,.15)}
+#edInfo{font-size:13px}
+#edSheetTgl{width:44px;height:44px}
+#edInsp button,#edRow button,#edPvRow button{height:44px;font-size:14px;padding:0 12px}
+#edRow label,#edPvRow label{font-size:13px}
+#edRow select{min-height:44px;font-size:14px}
+#edSeek{width:40px}
+@media (max-width:520px){#setScreen .opts{grid-template-columns:1fr 1fr}}
+
+/* UI trial 2: small tap targets */
+input[type=range]{height:44px}
+#editor input[type=checkbox],#pvSound{width:24px;height:24px;accent-color:var(--tap-l)}
+#edRow label,#edPvRow label{min-height:44px}
 </style>
 </head>
 <body>
@@ -263,12 +297,14 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-s
 <section id="setScreen" hidden>
   <div id="ssTop"><button id="ssBack" class="sub" type="button">← 戻る</button><b>設定</b><span style="width:64px"></span></div>
   <div class="opts">
+    <div class="opthead">ゲームプレイ</div>
     <label>レーン数
       <select id="lanes"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
     </label>
     <label>ノーツ速度 <b id="speedV"></b>
       <input id="speed" type="range" min="0.8" max="5" step="0.1">
     </label>
+    <div class="opthead">音量</div>
     <label>曲の音量 <b id="volV"></b>
       <input id="vol" type="range" min="0" max="100" step="5">
     </label>
@@ -280,6 +316,7 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-s
     <label class="chk"><input id="part" type="checkbox"> 演奏参加モード（ノーツを逃すと音が鳴らない）</label>
     <label class="chk"><input id="blines" type="checkbox"> 小節線・拍線を表示</label>
     <label class="chk"><input id="fson" type="checkbox"> FAST/SLOW表示</label>
+    <div class="opthead">判定</div>
     <button id="calBtn" class="sub" type="button">ズレ調整</button>
     <label>判定オフセット <b id="offsetV"></b>
       <input id="offset" type="range" min="-300" max="300" step="10">
@@ -304,7 +341,7 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-s
     </div>
     <canvas id="skPrev" width="360" height="240" style="width:100%;max-width:300px;margin:10px auto 0;display:block;border:1px solid var(--line);border-radius:4px"></canvas>
   </details>
-  <details id="pvBox"><summary>譜面プレビュー <span id="pvSum"></span></summary>
+  <details id="pvBox"><summary>譜面プレビュー（曲全体） <span id="pvSum"></span></summary>
     <div id="pvStat" class="rdetail" style="text-align:left;margin-top:8px"></div>
     <canvas id="pvMini" width="720" height="140" style="width:100%;display:block;margin-top:8px;border:1px solid var(--line);border-radius:4px;touch-action:none"></canvas>
     <p class="status" id="pvCur" style="margin-top:6px"></p>
@@ -361,26 +398,26 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-s
 <section id="editor" hidden>
   <div id="edCatch"></div>
   <div id="edBar">
-    <button id="edClose" title="エディタを閉じる">←</button>
+    <button id="edClose" aria-label="エディタを閉じる" title="エディタを閉じる">←</button>
     <div id="edTitle"></div>
-    <button id="edUndo" title="元に戻す (Ctrl+Z)">↩</button>
-    <button id="edRedo" title="やり直し (Ctrl+Y)">↪</button>
+    <button id="edUndo" aria-label="元に戻す" title="元に戻す (Ctrl+Z)">↩</button>
+    <button id="edRedo" aria-label="やり直し" title="やり直し (Ctrl+Y)">↪</button>
     <button id="edSave" title="保存 (Ctrl+S)">保存</button>
-    <button id="edMore" title="その他">⋯</button>
+    <button id="edMore" aria-label="その他" title="その他">⋯</button>
   </div>
   <div id="edTools"></div>
   <div id="edMoreMenu" hidden>
     <button data-act="export">JSON書き出し</button>
     <button data-act="import">JSON読み込み</button>
     <button data-act="share">オンラインで共有…</button>
-    <button data-act="reset">自動生成の譜面に戻す</button>
+    <button data-act="reset" class="danger">自動生成の譜面に戻す</button>
     <button data-act="fs">全画面</button>
     <button data-act="help">使い方</button>
   </div>
   <div id="edSeek"><canvas id="edSeekCv"></canvas></div>
   <div id="edGlideBar" hidden><button id="edGlideOk">確定</button><button id="edGlideUndo" title="1点戻す">↩ 1点</button><button id="edGlideNg">取消</button></div>
   <div id="edSheet">
-    <div id="edInfoRow"><p id="edInfo"></p><button id="edSheetTgl" title="パネルの開閉">⇅</button></div>
+    <div id="edInfoRow"><p id="edInfo"></p><button id="edSheetTgl" aria-label="パネルの開閉" title="パネルの開閉">⇅</button></div>
     <div id="edPvRow">
       <button id="pvPlay">▶ 再生</button><button id="pvRew" title="最初へ">|«</button>
       <label><input id="pvSound" type="checkbox" checked> 音あり</label>
@@ -577,7 +614,7 @@ function _mrLay(n){var a=_mrKM[n];return Array.isArray(a)&&a.length===n?a:(_mrKM
 function _mrLabel(c){if(c.indexOf("Key")===0)return c.slice(3);if(c.indexOf("Digit")===0)return c.slice(5);var m={Space:"Space",Semicolon:";",Comma:",",Period:".",Slash:"/",Quote:"'",BracketLeft:"[",BracketRight:"]",Minus:"-",Equal:"=",Backslash:"\\"};return m[c]||c.replace("Arrow","")}
 function _mrKeyLabels(jy,n){if(_edOpenFlag||(!PCM&&!_mrKbUsed))return;var L=_mrLay(_A);S.textAlign="center";S.fillStyle="rgba(232,236,255,.45)";WA("700 15px sans-serif");for(var i=0;i<_A;i++)S.fillText(_mrLabel(L[i]),(i+.5)*n,jy+28)}
 function _mrRenderKeys(){var n=+K("lanes").value,L=_mrLay(n),box=K("keycfg");box.textContent="";
-L.forEach(function(c,i){var b=document.createElement("button");b.className="sub";b.textContent=(_mrRB&&_mrRB.i===i)?"…":_mrLabel(c);b.onclick=function(){_mrRB={i:i};_mrRenderKeys()};box.append(b)});
+L.forEach(function(c,i){var b=document.createElement("button");b.className="sub";b.textContent=(i+1)+": "+((_mrRB&&_mrRB.i===i)?"…":_mrLabel(c));b.onclick=function(){_mrRB={i:i};_mrRenderKeys()};box.append(b)});
 var r=document.createElement("button");r.className="sub";r.textContent="初期化";r.onclick=function(){delete _mrKM[n];_mrJS("mr_keys",_mrKM);_mrRB=null;_mrRenderKeys()};box.append(r)}
 function _mrLX(i){return(i+.5)*ZA/_A}
 function _mrEv(code,i,ts,dy){return{preventDefault:function(){},pointerId:"k"+code,pointerType:"keyboard",buttons:1,clientX:X0+_mrLX(i),clientY:ie*.8+(dy||0),timeStamp:ts}}
@@ -1055,7 +1092,7 @@ K("edUse").checked=_mrFlag("mr_ed_use",!0);K("edUse").onchange=function(){ht("mr
 var _skPal={default:{tap:"#7be0d0",long:"#f0b45a",flick:"#ff6fa8",link:"#8fd3ff"},neon:{tap:"#3cf0ff",long:"#ffe14d",flick:"#ff3df0",link:"#7dff6b"},pastel:{tap:"#9be7ff",long:"#ffd6a0",flick:"#ffb3d1",link:"#c9b8ff"},cb:{tap:"#56b4e9",long:"#e69f00",flick:"#d55e00",link:"#f0e442"},mono:{tap:"#f3eee2",long:"#bdb5a2",flick:"#ffffff",link:"#a39b8a"}};
 var _skDef={color:"default",shape:"square",size:100,line:75,outline:!1};
 var _skCfg=Object.assign({},_skDef,_mrJ("mr_skin",{}));
-var _sk={tap:"#7be0d0",long:"#f0b45a",flick:"#ff6fa8",link:"#8fd3ff",longBody:"rgba(240,180,90,.35)",linkBar:"rgba(143,211,255,.55)",hs:1,shape:"square",outline:!1};
+var _sk={tap:"#7be0d0",long:"#f0b45a",flick:"#ff6fa8",link:"#8fd3ff",longBody:"rgba(240,180,90,.65)",linkBar:"rgba(143,211,255,.55)",hs:1,shape:"square",outline:!1};
 function _skRgba(hex,a){var n=parseInt(hex.slice(1),16);return"rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")"}
 function _skPath(c,x,y,w,h,r){c.beginPath();if(r<=0){c.rect(x,y,w,h);return}c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.arcTo(x+w,y,x+w,y+r,r);c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);c.lineTo(x+r,y+h);c.arcTo(x,y+h,x,y+h-r,r);c.lineTo(x,y+r);c.arcTo(x,y,x+r,y,r);c.closePath()}
 function _skGeom(x,y,w,h){var hs=_sk.hs;if(hs!==1){var cy=y+h/2;h*=hs;y=cy-h/2}var r=_sk.shape==="pill"?h/2:_sk.shape==="round"?Math.min(h*.3,w/2):0;return[x,y,w,h,r]}
@@ -1068,7 +1105,7 @@ c.fillStyle=_sk.longBody;c.fillRect(2*lw+4+E*.2,jy-150,E*.6,95);n(2,jy-55,_sk.lo
 n(0,jy-95,_sk.tap);n(1,jy-40,_sk.flick,!0);n(3,jy-120,_sk.tap);
 c.fillStyle=_sk.linkBar;c.fillRect(0*lw+4+E/2,jy-185-3,lw+E*0-E,6);c.fillStyle=_sk.link;_skNote(c,0*lw+4,jy-185-9,E,18);_skNote(c,1*lw+4,jy-185-9,E,18);
 c.strokeStyle="#f3eee2";c.lineWidth=3;c.beginPath();c.moveTo(0,jy);c.lineTo(W,jy);c.stroke()}
-function _skApply(){var p=_skPal[_skCfg.color]||_skPal.default;_sk.tap=p.tap;_sk.long=p.long;_sk.flick=p.flick;_sk.link=p.link;_sk.longBody=_skRgba(p.long,.35);_sk.linkBar=_skRgba(p.link,.55);_sk.hs=_skCfg.size/100;_sk.shape=_skCfg.shape;_sk.outline=!!_skCfg.outline;
+function _skApply(){var p=_skPal[_skCfg.color]||_skPal.default;_sk.tap=p.tap;_sk.long=p.long;_sk.flick=p.flick;_sk.link=p.link;_sk.longBody=_skRgba(p.long,.65);_sk.linkBar=_skRgba(p.link,.55);_sk.hs=_skCfg.size/100;_sk.shape=_skCfg.shape;_sk.outline=!!_skCfg.outline;
 if(!_edOpenFlag)ei=_skCfg.line/100;
 K("skSizeV").textContent=_skCfg.size+"%";K("skLineV").textContent=_skCfg.line+"%";_skPreview()}
 function _skSave(){_mrJS("mr_skin",_skCfg);_skApply()}
